@@ -10,6 +10,20 @@ All notable changes to this project are documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [1.1.3] - 2026-12-02
+
+### 变更
+
+- AstrBot 基线抬到 4.30.0：`metadata.yaml` 的 `astrbot_version` 为 `>=4.30.0`，README 徽章与前置条件同步该版本要求。
+- `/伪造帮助` 的输出不再携带版本号，版本只在 `metadata.yaml` 维护一份。
+- `create_forward` 工具改由 pydantic dataclass 承载，`parameters` 经 `ToolSchema` 的 jsonschema 校验。
+
+### Changed
+
+- AstrBot baseline raised to 4.30.0: `astrbot_version` in `metadata.yaml` is `>=4.30.0`, and the README badges and prerequisites state the same requirement.
+- The `/伪造帮助` output no longer carries a version number; the version is maintained only in `metadata.yaml`.
+- The `create_forward` tool is now a pydantic dataclass, so its `parameters` pass through the `ToolSchema` jsonschema validation.
+
 ## [1.1.2] - 2026-09-25
 
 ### 修复

@@ -6,31 +6,17 @@
 
 **Generate multi-person chat-style merged-forward messages in one command** — custom senders · nicknames · timestamps · @ mentions · images · outer title
 
-[![Version](https://img.shields.io/badge/version-1.1.2-blue.svg)](https://github.com/OMSociety/astrbot_plugin_fakesession_assistant)
-[![AstrBot](https://img.shields.io/badge/AstrBot-%E2%89%A5v4-green.svg)](https://github.com/AstrBotDevs/AstrBot)
+[![Version](https://img.shields.io/github/v/tag/OMSociety/astrbot_plugin_fakesession_assistant?label=version&color=blue)](https://github.com/OMSociety/astrbot_plugin_fakesession_assistant/releases)
+[![AstrBot](https://img.shields.io/badge/AstrBot-%E2%89%A54.30.0-green.svg)](https://github.com/AstrBotDevs/AstrBot)
 [![License](https://img.shields.io/badge/license-AGPL--3.0-orange.svg)](LICENSE)
 [![Stars](https://img.shields.io/github/stars/OMSociety/astrbot_plugin_fakesession_assistant)](https://github.com/OMSociety/astrbot_plugin_fakesession_assistant/stargazers)
 [![Issues](https://img.shields.io/github/issues/OMSociety/astrbot_plugin_fakesession_assistant)](https://github.com/OMSociety/astrbot_plugin_fakesession_assistant/issues)
 
 </div>
 
-> This project was written by AI · The source code was developed on top of [astrbot_plugin_SessionFaker](https://github.com/advent259141/astrbot_plugin_SessionFaker) · The plugin logo comes from Pixiv Pid: [141357153](https://www.pixiv.net/artworks/141357153)
+> The source code was developed on top of [astrbot_plugin_SessionFaker](https://github.com/advent259141/astrbot_plugin_SessionFaker) · The plugin logo comes from Pixiv Pid: [141357153](https://www.pixiv.net/artworks/141357153)
 
 > **Disclaimer**: This plugin is intended for **lawful purposes only** (chat-record layout demonstrations, content creation, anti-fraud education, etc.). It is **strictly forbidden** to use it to forge chat records for fraud, defamation, impersonating others, fabricating evidence, or any other illegal or unethical conduct. The user alone bears all legal and moral responsibility arising from the use of this plugin; the author and the project assume no responsibility whatsoever.
-
----
-
-## Core Features
-
-| Feature | Description |
-|------|------|
-| **Custom senders** | Use any QQ number as the sender; nicknames are fetched automatically or overridden manually |
-| **Image support** | Attach images to messages; they are assigned to the matching segments by position |
-| **@ mention support** | `@QQ号` in the text is automatically converted into an @ mention |
-| **Timestamp faking** | Set a custom send time for every message (Unix second-level timestamps) |
-| **Fake outer card** | Customize the outer card title of the merged-forward message |
-| **LLM tool** | The AI can directly call it to generate merged-forward messages |
-| **Group & private chat** | The conversation type is detected automatically when sending |
 
 ---
 
@@ -58,6 +44,8 @@ The `/伪造消息` command generates a merged-forward message in the `QQ号|内
 | @ mention | `123456\|@789012 说得对` | Mentions other people inside the text |
 | Image | `123456\|看看这个`, then send an image | Images are assigned to the matching segment by position |
 
+The nickname is first looked up as the real value through the OneBot adapter; if the lookup fails, it is displayed as `QQ` plus the number (for example `QQ123456`). A nickname written in the format is used as is. Avatars are rendered by the client from the QQ number; the plugin does not set avatars.
+
 ### 伪造外表 (Fake Outer Card)
 
 The `/伪造外表` command customizes the outer card title of the merged-forward message:
@@ -74,8 +62,10 @@ The outer card shows 「Private chat」, while inside is the chat history betwee
 
 ### Prerequisites
 
-- AstrBot ≥ v4
+- AstrBot ≥ 4.30.0
 - NapCat is running (it communicates through AstrBot's built-in aiocqhttp adapter; no extra port required)
+
+Sending goes through NapCat's OneBot adapter (aiocqhttp); QQ group chats and private chats are supported, and the conversation type is detected automatically.
 
 ### Step 1: Installation
 
@@ -129,24 +119,6 @@ Creates a merged-forward message used to fake chat records.
 > **Note**: Two parameter-passing styles are supported: `{"segments": [...]}`, or passing the array `[...]` directly.
 
 ---
-
-## FAQ
-
-### Q1: Does it require any configuration?
-
-Commands work with essentially no configuration.
-
-### Q2: How are nicknames obtained?
-
-The real nickname is first looked up through the OneBot adapter; if the lookup fails, it falls back to displaying "QQ + number". You can also specify a nickname manually in the format to override it.
-
-### Q3: Which platforms are supported?
-
-The OneBot adapter based on NapCat (aiocqhttp); QQ group chats and private chats are supported.
-
-### Q4: Is faking chat records legal?
-
-This plugin is intended only for lawful demonstrations and creative work. It is **strictly forbidden** to use it for illegal purposes such as fraud, defamation, or fabricating evidence; users bear full responsibility for their own use.
 
 ## Changelog
 

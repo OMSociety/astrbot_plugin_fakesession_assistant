@@ -6,33 +6,19 @@
 
 **一键生成多人聊天记录风格的合并转发消息** —— 自定义发送者 · 昵称 · 时间戳 · @ 提及 · 图片 · 外层标题
 
-[![Version](https://img.shields.io/badge/version-1.1.2-blue.svg)](https://github.com/OMSociety/astrbot_plugin_fakesession_assistant)
-[![AstrBot](https://img.shields.io/badge/AstrBot-%E2%89%A5v4-green.svg)](https://github.com/AstrBotDevs/AstrBot)
+[![Version](https://img.shields.io/github/v/tag/OMSociety/astrbot_plugin_fakesession_assistant?label=version&color=blue)](https://github.com/OMSociety/astrbot_plugin_fakesession_assistant/releases)
+[![AstrBot](https://img.shields.io/badge/AstrBot-%E2%89%A54.30.0-green.svg)](https://github.com/AstrBotDevs/AstrBot)
 [![License](https://img.shields.io/badge/license-AGPL--3.0-orange.svg)](LICENSE)
 [![Stars](https://img.shields.io/github/stars/OMSociety/astrbot_plugin_fakesession_assistant)](https://github.com/OMSociety/astrbot_plugin_fakesession_assistant/stargazers)
 [![Issues](https://img.shields.io/github/issues/OMSociety/astrbot_plugin_fakesession_assistant)](https://github.com/OMSociety/astrbot_plugin_fakesession_assistant/issues)
 
-[核心特性](#核心特性) • [功能概览](#功能概览) • [快速开始](#快速开始) • [LLM 可调用工具](#llm-可调用工具) • [常见问题](#常见问题) • [更新日志](CHANGELOG.md)
+[功能概览](#功能概览) • [快速开始](#快速开始) • [LLM 可调用工具](#llm-可调用工具) • [更新日志](CHANGELOG.md)
 
 </div>
 
-> 本项目由 AI 编写 · 源码基于 [astrbot_plugin_SessionFaker](https://github.com/advent259141/astrbot_plugin_SessionFaker) 二次开发 · 插件 Logo 来源于 Pixiv Pid: [141357153](https://www.pixiv.net/artworks/141357153)
+> 源码基于 [astrbot_plugin_SessionFaker](https://github.com/advent259141/astrbot_plugin_SessionFaker) 二次开发 · 插件 Logo 来源于 Pixiv Pid: [141357153](https://www.pixiv.net/artworks/141357153)
 
 > **免责声明**：本插件仅用于**合法用途**（聊天记录排版演示、内容创作、反诈科普等）。**严禁**用于伪造聊天记录实施诈骗、诽谤、冒充他人、伪造证据等任何违法或不道德行为。使用本插件产生的全部法律与道德责任由使用者自行承担，作者与项目不承担任何责任。
-
----
-
-## 核心特性
-
-| 特性 | 说明 |
-|------|------|
-| **自定义发送者** | 任意 QQ 号作为发送者，昵称自动获取或手动覆盖 |
-| **图片支持** | 消息附带图片，按位置自动分配到对应发言段 |
-| **@ 提及支持** | 内容中 `@QQ号` 自动转为 @ 提及 |
-| **时间戳伪造** | 自定义每条消息的发送时间（Unix 秒级时间戳） |
-| **伪造外表** | 自定义合并转发外层卡片标题 |
-| **LLM 工具** | AI 可直接调用生成合并转发 |
-| **群聊 & 私聊** | 自动识别会话类型发送 |
 
 ---
 
@@ -60,6 +46,8 @@
 | @ 提及 | `123456\|@789012 说得对` | 在内容中 @ 其他人 |
 | 图片 | `123456\|看看这个` 再发图 | 图片按位置分配到对应段 |
 
+昵称优先通过 OneBot 适配器查询真实值，查询失败时显示为 `QQ` 加号码（如 `QQ123456`）；在格式里手填的昵称直接采用。头像由客户端按 QQ 号渲染，插件不设置头像。
+
 ### 伪造外表
 
 `/伪造外表` 命令，自定义合并转发外层卡片标题：
@@ -76,8 +64,10 @@
 
 ### 前置条件
 
-- AstrBot ≥ v4
+- AstrBot ≥ 4.30.0
 - NapCat 已运行（通过 AstrBot 内部 aiocqhttp 适配器通信，无需额外端口）
+
+发送走 NapCat 的 OneBot 适配器（aiocqhttp），支持 QQ 群聊与私聊，会话类型自动识别。
 
 ### 第一步：安装
 
@@ -131,24 +121,6 @@ AstrBot WebUI → 插件市场 → 搜索 `fakesession_assistant`
 > **提示**：支持两种传参风格：`{"segments": [...]}` 或直接传数组 `[...]`。
 
 ---
-
-## 常见问题
-
-### Q1：需要配置什么吗？
-
-基本无需配置即可使用命令。
-
-### Q2：昵称是怎么获取的？
-
-优先通过 OneBot 适配器查询真实昵称，查询失败时降级为「QQ+号码」显示；也可在格式中手动指定昵称覆盖。
-
-### Q3：支持哪些平台？
-
-基于 NapCat 的 OneBot 适配器（aiocqhttp），支持 QQ 群聊与私聊。
-
-### Q4：伪造聊天记录合法吗？
-
-本插件仅用于合法演示与创作。**严禁**用于诈骗、诽谤、伪造证据等违法用途，使用者自行承担全部责任。
 
 ## 更新日志
 

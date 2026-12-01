@@ -1,1 +1,3 @@
-# 插件无第三方运行时依赖（昵称查询走 AstrBot 自带的 OneBot 客户端）
+# pydantic 由 AstrBot 宿主提供，插件直接导入 pydantic.dataclasses 的 dataclass 装饰器；
+# 不设版本约束，跟随宿主的 pydantic（>=2.12.5）
+pydantic

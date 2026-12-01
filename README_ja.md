@@ -6,31 +6,17 @@
 
 **ワンコマンドで複数人のチャット風まとめ転送メッセージを生成** —— 送信者 · ニックネーム · タイムスタンプ · @ メンション · 画像 · 外側タイトル
 
-[![Version](https://img.shields.io/badge/version-1.1.2-blue.svg)](https://github.com/OMSociety/astrbot_plugin_fakesession_assistant)
-[![AstrBot](https://img.shields.io/badge/AstrBot-%E2%89%A5v4-green.svg)](https://github.com/AstrBotDevs/AstrBot)
+[![Version](https://img.shields.io/github/v/tag/OMSociety/astrbot_plugin_fakesession_assistant?label=version&color=blue)](https://github.com/OMSociety/astrbot_plugin_fakesession_assistant/releases)
+[![AstrBot](https://img.shields.io/badge/AstrBot-%E2%89%A54.30.0-green.svg)](https://github.com/AstrBotDevs/AstrBot)
 [![License](https://img.shields.io/badge/license-AGPL--3.0-orange.svg)](LICENSE)
 [![Stars](https://img.shields.io/github/stars/OMSociety/astrbot_plugin_fakesession_assistant)](https://github.com/OMSociety/astrbot_plugin_fakesession_assistant/stargazers)
 [![Issues](https://img.shields.io/github/issues/OMSociety/astrbot_plugin_fakesession_assistant)](https://github.com/OMSociety/astrbot_plugin_fakesession_assistant/issues)
 
 </div>
 
-> 本プロジェクトは AI によって作成されました · ソースコードは [astrbot_plugin_SessionFaker](https://github.com/advent259141/astrbot_plugin_SessionFaker) を基にした二次開発です · プラグインのロゴは Pixiv Pid: [141357153](https://www.pixiv.net/artworks/141357153) より
+> ソースコードは [astrbot_plugin_SessionFaker](https://github.com/advent259141/astrbot_plugin_SessionFaker) を基にした二次開発です · プラグインのロゴは Pixiv Pid: [141357153](https://www.pixiv.net/artworks/141357153) より
 
 > **免責事項**：本プラグインは**合法的な用途のみ**（チャット履歴のレイアウトデモ、コンテンツ制作、詐欺防止の啓発など）を目的としています。チャット履歴を偽装して詐欺、誹謗中傷、なりすまし、証拠偽造など、違法または不道徳な行為を行うことに利用することは**厳禁**です。本プラグインの使用によって生じるすべての法的・道徳的責任は利用者が自ら負い、作者およびプロジェクトは一切の責任を負いません。
-
----
-
-## 主な特徴
-
-| 特徴 | 説明 |
-|------|------|
-| **送信者をカスタマイズ** | 任意の QQ 番号を送信者に指定でき、ニックネームは自動取得または手動上書き |
-| **画像対応** | メッセージに画像を添付でき、位置に応じて自動的に対応する発言へ割り当て |
-| **@ メンション対応** | 本文内の `@QQ号` は自動的に @ メンションへ変換 |
-| **タイムスタンプ偽装** | 各メッセージの送信時刻をカスタマイズ（Unix 秒単位のタイムスタンプ） |
-| **外側カード偽装** | まとめ転送の外側カードのタイトルをカスタマイズ |
-| **LLM ツール** | AI が直接呼び出してまとめ転送を生成 |
-| **グループ & 個人チャット** | チャット種別を自動判定して送信 |
 
 ---
 
@@ -58,6 +44,8 @@
 | @ メンション | `123456\|@789012 说得对` | 本文内で他の人をメンション |
 | 画像 | `123456\|看看这个` を送った後に画像を送信 | 画像は位置に応じて対応するセグメントへ割り当て |
 
+ニックネームはまず OneBot アダプター経由で実際の値を照会し、照会に失敗した場合は `QQ` に番号を続けた形式（例：`QQ123456`）で表示されます。形式内で手入力したニックネームはそのまま使用されます。アイコンはクライアントが QQ 番号に基づいて描画するもので、プラグインはアイコンを設定しません。
+
 ### 伪造外表（フェイク外側カード）
 
 `/伪造外表` コマンドで、まとめ転送の外側カードのタイトルをカスタマイズできます：
@@ -74,8 +62,10 @@
 
 ### 前提条件
 
-- AstrBot ≥ v4
+- AstrBot ≥ 4.30.0
 - NapCat が起動していること（AstrBot 内蔵の aiocqhttp アダプター経由で通信し、追加ポートは不要）
+
+送信は NapCat の OneBot アダプター（aiocqhttp）を通じて行われ、QQ のグループチャットと個人チャットに対応します。チャット種別は自動判定されます。
 
 ### ステップ 1：インストール
 
@@ -129,24 +119,6 @@ AstrBot WebUI → プラグインマーケット → `fakesession_assistant` を
 > **ヒント**：パラメーターの渡し方は 2 種類あります：`{"segments": [...]}` 形式と、配列 `[...]` を直接渡す方法です。
 
 ---
-
-## よくある質問
-
-### Q1：設定は必要ですか？
-
-基本的に設定なしでコマンドを使用できます。
-
-### Q2：ニックネームはどのように取得されますか？
-
-まず OneBot アダプター経由で実際のニックネームを照会し、失敗した場合は「QQ+番号」形式で表示されます。形式の中でニックネームを手動指定して上書きすることもできます。
-
-### Q3：対応プラットフォームは？
-
-NapCat ベースの OneBot アダプター（aiocqhttp）に対応し、QQ のグループチャットと個人チャットをサポートします。
-
-### Q4：チャット履歴の偽装は合法ですか？
-
-本プラグインは合法的なデモと創作のみを目的としています。詐欺、誹謗中傷、証拠偽造などの違法な用途への使用は**厳禁**で、利用者が全責任を負います。
 
 ## 更新履歴
 

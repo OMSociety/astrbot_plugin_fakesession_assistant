@@ -3,12 +3,13 @@
 from __future__ import annotations
 
 import json
-from dataclasses import dataclass, field
+from dataclasses import field
 
 from astrbot.api import FunctionTool, logger
 from astrbot.api.event import AstrMessageEvent, filter
 from astrbot.api.message_components import At, Image, Node, Nodes, Plain
 from astrbot.api.star import Context, Star
+from pydantic.dataclasses import dataclass
 
 from .parser import Segment as Seg
 from .parser import parse_message
@@ -123,6 +124,9 @@ def _segments_to_onebot(segments, nicknames: dict[str, str]) -> list:
     return result
 
 
+# ToolSchema 的 parameters jsonschema 校验挂在 pydantic dataclass 的 __init__ 上：
+# 子类必须用 pydantic.dataclasses.dataclass 装饰，标准库 dataclass 会另行生成
+# __init__ 而跳过校验。
 @dataclass
 class _CreateForwardTool(FunctionTool):
     name: str = "create_forward"
@@ -307,7 +311,7 @@ class SessionFakerPlugin(Star):
     async def cmd_help(self, event: AstrMessageEvent):
         """查看合并转发伪造助手的用法与示例。"""
         yield event.plain_result(
-            "📋 合并转发伪造助手 v1.1.0\n\n"
+            "合并转发伪造助手\n\n"
             "【伪造消息】\n"
             "/伪造消息 QQ号|内容 \\| QQ号|昵称|内容\n"
             "示例：/伪造消息 123456|你好 \\| 654321|小王|你也好\n\n"
