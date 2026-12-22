@@ -16,8 +16,6 @@
 
 </div>
 
-> 源码基于 [astrbot_plugin_SessionFaker](https://github.com/advent259141/astrbot_plugin_SessionFaker) 二次开发 · 插件 Logo 来源于 Pixiv Pid: [141357153](https://www.pixiv.net/artworks/141357153)
-
 > **免责声明**：本插件仅用于**合法用途**（聊天记录排版演示、内容创作、反诈科普等）。**严禁**用于伪造聊天记录实施诈骗、诽谤、冒充他人、伪造证据等任何违法或不道德行为。使用本插件产生的全部法律与道德责任由使用者自行承担，作者与项目不承担任何责任。
 
 ---
@@ -126,16 +124,10 @@ AstrBot WebUI → 插件市场 → 搜索 `fakesession_assistant`
 
 > **[查看更新日志 →](CHANGELOG.md)**
 
-## 支持与致谢
+## 支持
 
 如果这个插件对你有帮助，欢迎点亮 Star，有问题和建议请提交 [Issue](https://github.com/OMSociety/astrbot_plugin_fakesession_assistant/issues) 或 [Pull Request](https://github.com/OMSociety/astrbot_plugin_fakesession_assistant/pulls)。
 
-- [AstrBot](https://github.com/AstrBotDevs/AstrBot) 开源聊天机器人框架
-- [astrbot_plugin_SessionFaker](https://github.com/advent259141/astrbot_plugin_SessionFaker) 上游插件（AGPL-3.0）
-- 插件 Logo 来源于 Pixiv Pid: [141357153](https://www.pixiv.net/artworks/141357153)
+## 许可证与致谢
 
-## 许可证与作者
-
-本项目采用 **AGPL-3.0** 开源协议（继承上游 SessionFaker）。
-
-[@OMSociety](https://github.com/OMSociety)
+本项目由 [OMSociety](https://github.com/OMSociety) 维护，采用 [AGPL-3.0](LICENSE) 许可。第三方内容按各自许可使用。详见[来源与致谢](NOTICE.md)。

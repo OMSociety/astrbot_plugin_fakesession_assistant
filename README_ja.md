@@ -14,8 +14,6 @@
 
 </div>
 
-> ソースコードは [astrbot_plugin_SessionFaker](https://github.com/advent259141/astrbot_plugin_SessionFaker) を基にした二次開発です · プラグインのロゴは Pixiv Pid: [141357153](https://www.pixiv.net/artworks/141357153) より
-
 > **免責事項**：本プラグインは**合法的な用途のみ**（チャット履歴のレイアウトデモ、コンテンツ制作、詐欺防止の啓発など）を目的としています。チャット履歴を偽装して詐欺、誹謗中傷、なりすまし、証拠偽造など、違法または不道徳な行為を行うことに利用することは**厳禁**です。本プラグインの使用によって生じるすべての法的・道徳的責任は利用者が自ら負い、作者およびプロジェクトは一切の責任を負いません。
 
 ---
@@ -124,16 +122,10 @@ AstrBot WebUI → プラグインマーケット → `fakesession_assistant` を
 
 > **[更新履歴を見る →](CHANGELOG.md)**
 
-## 応援と謝辞
+## サポート
 
 このプラグインが役に立ったら、ぜひ Star をお願いします。問題や提案は [Issue](https://github.com/OMSociety/astrbot_plugin_fakesession_assistant/issues) または [Pull Request](https://github.com/OMSociety/astrbot_plugin_fakesession_assistant/pulls) でご報告ください。
 
-- [AstrBot](https://github.com/AstrBotDevs/AstrBot) オープンソースチャットボットフレームワーク
-- [astrbot_plugin_SessionFaker](https://github.com/advent259141/astrbot_plugin_SessionFaker) 上流プラグイン（AGPL-3.0）
-- プラグインのロゴは Pixiv Pid: [141357153](https://www.pixiv.net/artworks/141357153) より
+## ライセンスと謝辞
 
-## ライセンスと作者
-
-本プロジェクトは **AGPL-3.0** ライセンスの下で公開されています（上流の SessionFaker を継承）。
-
-[@OMSociety](https://github.com/OMSociety)
+本プロジェクトは [OMSociety](https://github.com/OMSociety) が保守し、[AGPL-3.0](LICENSE) ライセンスで公開しています。第三者の著作物にはそれぞれのライセンスが適用されます。詳しくは[出典と謝辞](NOTICE.md)をご覧ください。

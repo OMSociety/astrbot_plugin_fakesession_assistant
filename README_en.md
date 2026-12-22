@@ -14,8 +14,6 @@
 
 </div>
 
-> The source code was developed on top of [astrbot_plugin_SessionFaker](https://github.com/advent259141/astrbot_plugin_SessionFaker) · The plugin logo comes from Pixiv Pid: [141357153](https://www.pixiv.net/artworks/141357153)
-
 > **Disclaimer**: This plugin is intended for **lawful purposes only** (chat-record layout demonstrations, content creation, anti-fraud education, etc.). It is **strictly forbidden** to use it to forge chat records for fraud, defamation, impersonating others, fabricating evidence, or any other illegal or unethical conduct. The user alone bears all legal and moral responsibility arising from the use of this plugin; the author and the project assume no responsibility whatsoever.
 
 ---
@@ -124,16 +122,10 @@ Creates a merged-forward message used to fake chat records.
 
 > **[View the changelog →](CHANGELOG.md)**
 
-## Support & Acknowledgements
+## Support
 
 If this plugin helps you, please consider giving it a Star. For questions and suggestions, feel free to open an [Issue](https://github.com/OMSociety/astrbot_plugin_fakesession_assistant/issues) or a [Pull Request](https://github.com/OMSociety/astrbot_plugin_fakesession_assistant/pulls).
 
-- [AstrBot](https://github.com/AstrBotDevs/AstrBot), the open-source chatbot framework
-- [astrbot_plugin_SessionFaker](https://github.com/advent259141/astrbot_plugin_SessionFaker), the upstream plugin (AGPL-3.0)
-- The plugin logo comes from Pixiv Pid: [141357153](https://www.pixiv.net/artworks/141357153)
+## License and acknowledgments
 
-## License & Author
-
-This project is released under the **AGPL-3.0** license (inherited from the upstream SessionFaker).
-
-[@OMSociety](https://github.com/OMSociety)
+[OMSociety](https://github.com/OMSociety) maintains this project under the [AGPL-3.0](LICENSE) license. Third-party materials remain under their respective licenses. See [Sources and acknowledgments](NOTICE.md).
