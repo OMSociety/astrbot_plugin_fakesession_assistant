@@ -2,7 +2,7 @@
 
 ## 中文
 
-本项目基于 [advent259141/astrbot_plugin_SessionFaker](https://github.com/advent259141/astrbot_plugin_SessionFaker) 开发，沿用上游的 [AGPL-3.0](LICENSE) 许可。
+本项目源自 [advent259141 的 SessionFaker](https://github.com/advent259141/astrbot_plugin_SessionFaker)。
 
 插件图标取自 [Pixiv 作品 141357153](https://www.pixiv.net/artworks/141357153)。
 
@@ -10,7 +10,7 @@
 
 ## English
 
-This project is based on [advent259141/astrbot_plugin_SessionFaker](https://github.com/advent259141/astrbot_plugin_SessionFaker) and retains its [AGPL-3.0](LICENSE) license.
+This project originated from [SessionFaker by advent259141](https://github.com/advent259141/astrbot_plugin_SessionFaker).
 
 The plugin icon is from [Pixiv artwork 141357153](https://www.pixiv.net/artworks/141357153).
 

@@ -8,7 +8,7 @@
 
 [![Version](https://img.shields.io/github/v/tag/OMSociety/astrbot_plugin_fakesession_assistant?label=version&color=blue)](https://github.com/OMSociety/astrbot_plugin_fakesession_assistant/releases)
 [![AstrBot](https://img.shields.io/badge/AstrBot-%E2%89%A54.30.0-green.svg)](https://github.com/AstrBotDevs/AstrBot)
-[![License](https://img.shields.io/badge/license-AGPL--3.0-orange.svg)](LICENSE)
+[![License](https://img.shields.io/badge/license-MIT--NA-orange.svg)](LICENSE)
 [![Stars](https://img.shields.io/github/stars/OMSociety/astrbot_plugin_fakesession_assistant)](https://github.com/OMSociety/astrbot_plugin_fakesession_assistant/stargazers)
 [![Issues](https://img.shields.io/github/issues/OMSociety/astrbot_plugin_fakesession_assistant)](https://github.com/OMSociety/astrbot_plugin_fakesession_assistant/issues)
 
@@ -128,4 +128,4 @@ AstrBot WebUI → プラグインマーケット → `fakesession_assistant` を
 
 ## ライセンスと謝辞
 
-本プロジェクトは [OMSociety](https://github.com/OMSociety) が保守し、[AGPL-3.0](LICENSE) ライセンスで公開しています。第三者の著作物にはそれぞれのライセンスが適用されます。詳しくは[出典と謝辞](NOTICE.md)をご覧ください。
+本プロジェクトは [OMSociety](https://github.com/OMSociety) が保守し、[MIT-NA](LICENSE) ライセンスで公開しています。第三者の著作物にはそれぞれのライセンスが適用されます。詳しくは[出典と謝辞](NOTICE.md)をご覧ください。
